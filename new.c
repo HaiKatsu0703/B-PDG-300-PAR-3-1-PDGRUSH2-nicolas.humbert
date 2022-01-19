@@ -14,6 +14,8 @@ Object *new (const Class *class, ...)
     Object *p;
     va_list ap;
 
+    if (!class)
+        raise("no class given");
     va_start(ap, class);
     p = va_new(class, &ap);
     va_end(ap);
