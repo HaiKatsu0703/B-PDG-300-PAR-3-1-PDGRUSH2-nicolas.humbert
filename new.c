@@ -11,13 +11,13 @@
 
 Object *new (const Class *class, ...)
 { 
-    Class *p;
+    Object *p;
     va_list ap;
 
     va_start(ap, class);
     p = va_new(class, &ap);
     va_end(ap);
-    return (Object *)p;
+    return p;
 }
 
 Object  *va_new(const Class *class, va_list *ap)
@@ -31,7 +31,7 @@ Object  *va_new(const Class *class, va_list *ap)
     p = malloc(class->__size__);
     if (!p)
         raise("No memory allocated");
-    p = memcpy(p, class, class->__size__);
+    memcpy(p, class, class->__size__);
     if (!p)
         raise("No memory allocated");
     p->__ctor__(p, ap);
