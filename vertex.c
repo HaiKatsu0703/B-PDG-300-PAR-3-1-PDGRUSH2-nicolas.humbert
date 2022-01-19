@@ -14,6 +14,25 @@ typedef struct
     int     x, y, z;
 }   VertexClass;
 
+int number_of_intv(int x, int y, int z)
+{
+    int compt = 0;
+
+    while (x > 10) {
+        x /= 10;
+        compt++;
+    }
+    while (y > 10) {
+        y /= 10;
+        compt++;
+    }
+    while (z > 10) {
+        z /= 10;
+        compt++;
+    }
+    return (compt + 1);
+}
+
 static void Vertex_ctor(VertexClass *this, va_list *args)
 {
     if (!this || !args)
@@ -32,7 +51,7 @@ static void Vertex_dtor(VertexClass *this)
 
 static void *Vertex_to_string(VertexClass *this)
 {
-    size_t BUFSIZE;
+    size_t BUFSIZE = number_of_intv(this->x, this->y, this->z) + 19;
     char buf[BUFSIZE];
 
     snprintf(buf, BUFSIZE, "<Vertex (%d, %d, %d)>", this->x, this->y, this->z);

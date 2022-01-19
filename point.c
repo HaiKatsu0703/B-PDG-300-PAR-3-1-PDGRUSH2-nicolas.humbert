@@ -14,6 +14,21 @@ typedef struct
     int     x, y;
 }   PointClass;
 
+int number_of_intp(int x, int y)
+{
+    int compt = 0;
+
+    while (x > 10) {
+        x /= 10;
+        compt++;
+    }
+    while (y > 10) {
+        y /= 10;
+        compt++;
+    }
+    return (compt + 1);
+}
+
 static void Point_ctor(PointClass *this, va_list *args)
 {
     if (!this || !args)
@@ -30,7 +45,7 @@ static void Point_dtor(PointClass *this)
 
 static void *Point_to_string(PointClass *this)
 {
-    size_t BUFSIZE;
+    size_t BUFSIZE = number_of_intp(this->x, this->y) + 15;
     char buf[BUFSIZE];
 
     snprintf(buf, BUFSIZE, "<Point (%d, %d)>", this->x, this->y);
