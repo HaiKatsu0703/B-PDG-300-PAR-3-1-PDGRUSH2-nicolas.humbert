@@ -7,6 +7,7 @@
 
 #include <stdio.h>
 #include "point.h"
+#include "new.h"
 
 typedef struct
 {
@@ -18,6 +19,14 @@ int number_of_intp(int x, int y)
 {
     int compt = 0;
 
+    if (x < 0) {
+        compt++;
+        x = x * (-1);
+    }
+    if (y < 0) {
+        compt++;
+        y = y * (-1);
+    }
     while (x > 10) {
         x /= 10;
         compt++;
@@ -52,6 +61,28 @@ static void *Point_to_string(PointClass *this)
     return strdup(buf);
 }
 
+static void *add_point(PointClass *this, PointClass *add)
+{
+    PointClass *res = NULL;
+    int x, y;
+
+    x = this->x + add->x;
+    y = this->y + add->y;
+    res = new(Point, x, y);
+    return res;
+}
+
+static void *sub_point(PointClass *this, PointClass *add)
+{
+    PointClass *res = NULL;
+    int x, y;
+
+    x = this->x - add->x;
+    y = this->y - add->y;
+    res = new(Point, x, y);
+    return res;
+}
+
 static const PointClass _description = {
     {   /* Class struct */
         .__size__ = sizeof(PointClass),
@@ -59,8 +90,8 @@ static const PointClass _description = {
         .__ctor__ = (ctor_t)&Point_ctor,
         .__dtor__ = (dtor_t)&Point_dtor,
         .__str__ = (to_string_t)&Point_to_string,
-        .__add__ = NULL,    /* Implement this method for exercice 03 */
-        .__sub__ = NULL,    /* Implement this method for exercice 03 */
+        .__add__ = (binary_operator_t)&add_point,
+        .__sub__ = (binary_operator_t)&sub_point,
         .__mul__ = NULL,
         .__div__ = NULL,
         .__eq__ = NULL,

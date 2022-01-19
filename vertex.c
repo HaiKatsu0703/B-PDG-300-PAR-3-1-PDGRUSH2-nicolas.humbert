@@ -7,6 +7,7 @@
 
 #include <stdio.h>
 #include "vertex.h"
+#include "new.h"
 
 typedef struct
 {
@@ -17,6 +18,20 @@ typedef struct
 int number_of_intv(int x, int y, int z)
 {
     int compt = 0;
+
+    if (x < 0) {
+        compt++;
+        x = x * (-1);
+    }
+    if (y < 0) {
+        compt++;
+        y = y * (-1);
+    }
+
+    if (z < 0) {
+        compt++;
+        z = z * (-1);
+    }
 
     while (x > 10) {
         x /= 10;
@@ -58,6 +73,30 @@ static void *Vertex_to_string(VertexClass *this)
     return strdup(buf);
 }
 
+static void *add_vertex(VertexClass *this, VertexClass *add)
+{
+    VertexClass *res = NULL;
+    int x, y, z;
+
+    x = this->x + add->x;
+    y = this->y + add->y;
+    z = this->z + add->z;
+    res = new(Vertex, x, y, z);
+    return res;
+}
+
+static void *sub_vertex(VertexClass *this, VertexClass *sub)
+{
+    VertexClass *res = NULL;
+    int x, y, z;
+
+    x = this->x - sub->x;
+    y = this->y - sub->y;
+    z = this->z - sub->z;
+    res = new(Vertex, x, y, z);
+    return res;
+}
+
 static const VertexClass _description = {
     {   /* Class struct */
         .__size__ = sizeof(VertexClass),
@@ -65,8 +104,8 @@ static const VertexClass _description = {
         .__ctor__ = (ctor_t)&Vertex_ctor,
         .__dtor__ = (dtor_t)&Vertex_dtor,
         .__str__ = (to_string_t)&Vertex_to_string,
-        .__add__ = NULL,    /* Implement this method for exercice 03 */
-        .__sub__ = NULL,    /* Implement this method for exercice 03 */
+        .__add__ = (binary_operator_t)&add_vertex,
+        .__sub__ = (binary_operator_t)&sub_vertex,
         .__mul__ = NULL,
         .__div__ = NULL,
         .__eq__ = NULL,
