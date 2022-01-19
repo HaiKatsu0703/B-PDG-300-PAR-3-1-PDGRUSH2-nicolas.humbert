@@ -9,16 +9,6 @@
 #include <assert.h>
 #include "new.h"
 
-// Object  *new(const Class *class, ...)
-// {
-//     va_list ap;
-
-//     class = malloc(sizeof(class));
-//     class->__ctor__(class, ap);
-//     va_end(ap);
-//     return class;
-// }
-
 Object *new (const Class *class, ...)
 { 
     Class *p;
