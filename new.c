@@ -16,6 +16,8 @@ Object *new (const Class *class, ...)
 
     if (!class)
         raise("no class given");
+    if (!class->__size__)
+        raise("no class size given");
     va_start(ap, class);
     p = va_new(class, &ap);
     va_end(ap);
